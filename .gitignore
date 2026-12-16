@@ -1,0 +1,19 @@
+# Gradle / Android
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+# Logi z budowania w CI
+build.log
+# Klucze podpisujące (nigdy w repo)
+app/signing/
+*.jks
+*.keystore
+# Systemowe
+.DS_Store
+Thumbs.db

@@ -23,7 +23,8 @@ class PittoRepository(
 
     suspend fun fetchClasses(): Result<List<ClassItem>> = withContext(Dispatchers.IO) {
         runCatching {
-            val raw = api.getRaw(BuildConfig.DATA_BASE_URL + "klasy.json").use { it.string() }
+            val raw = api.getRaw(withCacheBuster(BuildConfig.DATA_BASE_URL + "klasy.json"))
+                .use { it.string() }
             val classes = DataMapper.parseClasses(raw)
             if (classes.isEmpty()) {
                 throw IOException("Lista klas jest pusta")
@@ -49,7 +50,8 @@ class PittoRepository(
             runCatching {
                 val file = knownClasses.firstOrNull { it.id.equals(classId, ignoreCase = true) }?.file
                     ?: "${classId.lowercase()}.json"
-                val raw = api.getRaw(BuildConfig.DATA_BASE_URL + file).use { it.string() }
+                val raw = api.getRaw(withCacheBuster(BuildConfig.DATA_BASE_URL + file))
+                    .use { it.string() }
                 val snapshot = DataMapper.parseClassData(raw)
                 val savedAt = System.currentTimeMillis()
                 cache.saveClassJson(file = file, raw = raw, savedAtMillis = savedAt)
@@ -59,6 +61,22 @@ class PittoRepository(
 
     /** Dane z pamięci podręcznej – używane przez przypomnienia (bez sieci). */
     suspend fun cachedSnapshot(): ClassPayload? = cachedClass()
+
+    /** Adres pliku klasy – pokazywany w Ustawieniach jako diagnostyka. */
+    fun classUrl(classId: String, knownClasses: List<ClassItem>): String {
+        val file = knownClasses.firstOrNull { it.id.equals(classId, ignoreCase = true) }?.file
+            ?: "${classId.lowercase()}.json"
+        return BuildConfig.DATA_BASE_URL + file
+    }
+
+    /**
+     * Znacznik czasu w adresie omija pamięć podręczną CDN GitHub Pages,
+     * dzięki czemu po aktualizacji danych aplikacja widzi nową wersję od razu.
+     */
+    private fun withCacheBuster(url: String): String {
+        val separator = if (url.contains('?')) '&' else '?'
+        return url + separator + "v=" + System.currentTimeMillis()
+    }
 
     companion object {
         fun friendlyError(throwable: Throwable): String = when (throwable) {

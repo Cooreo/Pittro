@@ -31,6 +31,9 @@ data class PittoUiState(
     val classes: List<ClassItem> = emptyList(),
     val snapshot: ClassSnapshot? = null,
     val lastUpdateMillis: Long? = null,
+    val lastAttemptMillis: Long? = null,
+    val lastAttemptOk: Boolean? = null,
+    val dataUrl: String = "",
     val now: LocalDateTime = LocalDateTime.now()
 )
 
@@ -136,7 +139,8 @@ class PittoViewModel(application: Application) : AndroidViewModel(application) {
         _state.update {
             it.copy(
                 loading = it.snapshot == null,
-                refreshing = manual && it.snapshot != null
+                refreshing = manual && it.snapshot != null,
+                dataUrl = repository.classUrl(classId, it.classes)
             )
         }
         repository.fetchClass(classId, _state.value.classes)
@@ -145,6 +149,8 @@ class PittoViewModel(application: Application) : AndroidViewModel(application) {
                     it.copy(
                         snapshot = payload.snapshot,
                         lastUpdateMillis = payload.savedAtMillis,
+                        lastAttemptMillis = System.currentTimeMillis(),
+                        lastAttemptOk = true,
                         loading = false,
                         refreshing = false,
                         errorMessage = null
@@ -156,10 +162,24 @@ class PittoViewModel(application: Application) : AndroidViewModel(application) {
                     it.copy(
                         loading = false,
                         refreshing = false,
+                        lastAttemptMillis = System.currentTimeMillis(),
+                        lastAttemptOk = false,
                         errorMessage = PittoRepository.friendlyError(throwable)
                     )
                 }
             }
+    }
+
+    /**
+     * Odświeżenie przy powrocie do aplikacji – tylko gdy dane są starsze niż [maxAgeMillis],
+     * żeby nie odpytywać serwera przy każdym przełączeniu okna.
+     */
+    fun refreshIfStale(maxAgeMillis: Long = 5 * 60 * 1000L) {
+        val current = _state.value
+        if (current.loading || current.refreshing) return
+        val last = current.lastUpdateMillis ?: 0L
+        if (System.currentTimeMillis() - last < maxAgeMillis) return
+        viewModelScope.launch { fetchClass(current.settings.classId, manual = false) }
     }
 
     private fun expectedFileFor(classId: String): String =

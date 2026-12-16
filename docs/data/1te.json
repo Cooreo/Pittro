@@ -56,76 +56,103 @@
   },
   "wpisy": [
     {
-      "id": "2026-12-15-matematyka-zadanie",
-      "typ": "zadanie",
+      "id": "2026-12-17-matematyka-kartkowka",
+      "typ": "kartkowka",
       "przedmiot": "Matematyka",
-      "opis": "Zadania 1-5 ze strony 88 (funkcja liniowa)",
-      "data": "2026-12-15",
+      "opis": "Logarytmy",
+      "data": "2026-12-17",
       "lekcja_nr": null,
       "wazne": false
     },
     {
-      "id": "2026-12-17-angielski-zadanie",
+      "id": "2026-12-17-matematyka-zadanie-logarytmy",
       "typ": "zadanie",
-      "przedmiot": "Język angielski",
-      "opis": "Zadanie 4 ze strony 52 + słówka z rozdziału 6",
+      "przedmiot": "Matematyka",
+      "opis": "Wykonać zadania z załącznika: „Zadania ćwiczeniowe - Logarytmy.pdf”",
       "data": "2026-12-17",
-      "lekcja_nr": 2,
+      "lekcja_nr": null,
       "wazne": false
     },
     {
-      "id": "2026-12-17-historia-odpytywanie",
-      "typ": "odpytywanie",
-      "przedmiot": "Historia",
-      "opis": "Może odpytać – dwudziestolecie międzywojenne",
-      "data": "2026-12-17",
-      "lekcja_nr": 2,
+      "id": "2026-12-24-zimowa-przerwa-swiateczna",
+      "typ": "wydarzenie",
+      "przedmiot": "Zimowa przerwa świąteczna",
+      "opis": "24.12.2026 – 1.01.2027, zajęcia lekcyjne nie odbywają się",
+      "data": "2026-12-24",
+      "lekcja_nr": null,
       "wazne": true
     },
     {
-      "id": "2026-12-17-wf-zmiana",
-      "typ": "zmiana",
-      "przedmiot": "Wychowanie fizyczne",
-      "opis": "Zmiana miejsca: zamiast sali gimnastycznej sala 21",
-      "data": "2026-12-17",
-      "lekcja_nr": 5,
+      "id": "2026-12-24-wigilia-bozego-narodzenia",
+      "typ": "wydarzenie",
+      "przedmiot": "Wigilia Bożego Narodzenia",
+      "opis": "Dzień wolny od zajęć",
+      "data": "2026-12-24",
+      "lekcja_nr": null,
       "wazne": false
     },
     {
-      "id": "2026-12-18-fizyka-kartkowka",
-      "typ": "kartkowka",
-      "przedmiot": "Fizyka",
-      "opis": "Dynamika",
-      "data": "2026-12-18",
-      "lekcja_nr": 3,
+      "id": "2026-12-25-boze-narodzenie",
+      "typ": "wydarzenie",
+      "przedmiot": "Boże Narodzenie",
+      "opis": "Dzień wolny od zajęć",
+      "data": "2026-12-25",
+      "lekcja_nr": null,
       "wazne": false
     },
     {
-      "id": "2026-12-21-matematyka-sprawdzian",
+      "id": "2027-01-01-nowy-rok",
+      "typ": "wydarzenie",
+      "przedmiot": "Nowy Rok",
+      "opis": "Dzień wolny od zajęć",
+      "data": "2027-01-01",
+      "lekcja_nr": null,
+      "wazne": false
+    },
+    {
+      "id": "2027-01-05-chemia-praca-klasowa",
+      "typ": "sprawdzian",
+      "przedmiot": "Chemia",
+      "opis": "Praca klasowa – obliczenia stechiometryczne",
+      "data": "2027-01-05",
+      "lekcja_nr": null,
+      "wazne": true
+    },
+    {
+      "id": "2027-01-06-trzech-kroli",
+      "typ": "wydarzenie",
+      "przedmiot": "Trzech Króli",
+      "opis": "Dzień wolny od zajęć",
+      "data": "2027-01-06",
+      "lekcja_nr": null,
+      "wazne": false
+    },
+    {
+      "id": "2027-01-11-matematyka-praca-klasowa",
       "typ": "sprawdzian",
       "przedmiot": "Matematyka",
-      "opis": "Funkcja liniowa – sprawdzian",
-      "data": "2026-12-21",
-      "lekcja_nr": 1,
-      "wazne": true
-    },
-    {
-      "id": "2026-12-22-fizyka-poprawa",
-      "typ": "poprawa",
-      "przedmiot": "Fizyka",
-      "opis": "Poprawa sprawdzianu z kinematyki",
-      "data": "2026-12-22",
-      "lekcja_nr": 1,
-      "wazne": false
-    },
-    {
-      "id": "2026-12-22-wydarzenie-wigilia",
-      "typ": "wydarzenie",
-      "przedmiot": "Wydarzenie klasowe",
-      "opis": "Wigilia klasowa na lekcjach 5-7, sala 12",
-      "data": "2026-12-22",
+      "opis": "Praca klasowa – wyrażenia algebraiczne",
+      "data": "2027-01-11",
       "lekcja_nr": null,
       "wazne": true
+    },
+    {
+      "id": "2027-01-22-geografia-sprawdzian",
+      "typ": "sprawdzian",
+      "przedmiot": "Geografia",
+      "opis": "Dział 3",
+      "data": "2027-01-22",
+      "lekcja_nr": null,
+      "wazne": true
+    },
+    {
+      "id": "2027-01-22-geografia-karta-powtorzeniowa",
+      "typ": "zadanie",
+      "przedmiot": "Geografia",
+      "opis": "Karta powtórzeniowa do działu 3 (ten sam termin co sprawdzian)",
+      "data": "2027-01-22",
+      "lekcja_nr": null,
+      "wazne": false
     }
   ]
 }

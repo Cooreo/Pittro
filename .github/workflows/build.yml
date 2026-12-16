@@ -93,6 +93,29 @@ jobs:
           cp app/app/build/outputs/apk/release/app-release.apk dist/Pitto.apk
           ls -la dist
 
+      - name: Weryfikacja APK
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          APK=dist/Pitto.apk
+          {
+            echo "### Weryfikacja APK – build #${{ github.run_number }}"
+            echo ""
+            echo '```'
+            "$BUILD_TOOLS/aapt2" dump badging "$APK" 2>/dev/null | grep -E "^(package|sdkVersion|targetSdkVersion|application-label|launchable-activity)" || true
+            echo ""
+            "$BUILD_TOOLS/apksigner" verify --print-certs "$APK" 2>/dev/null | head -n 6 || true
+            echo ""
+            ls -la "$APK"
+            echo '```'
+          } > /tmp/apk.md
+          cat /tmp/apk.md
+          jq -Rs '{body: .}' /tmp/apk.md > /tmp/apk.json
+          gh api -X POST "repos/${{ github.repository }}/issues/1/comments" --input /tmp/apk.json
+
       - name: Artefakt APK
         if: success()
         uses: actions/upload-artifact@v4

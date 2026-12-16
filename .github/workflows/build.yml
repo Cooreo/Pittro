@@ -83,7 +83,7 @@ jobs:
         run: |
           set -o pipefail
           chmod +x gradlew
-          ./gradlew --no-daemon --stacktrace assembleRelease assembleDebug 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
+          ./gradlew --no-daemon --stacktrace testReleaseUnitTest assembleRelease assembleDebug 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
 
       - name: Przygotowanie pliku APK
         if: success()
@@ -108,6 +108,14 @@ jobs:
             "$BUILD_TOOLS/aapt2" dump badging "$APK" 2>/dev/null | grep -E "^(package|sdkVersion|targetSdkVersion|application-label|launchable-activity)" || true
             echo ""
             "$BUILD_TOOLS/apksigner" verify --print-certs "$APK" 2>/dev/null | head -n 6 || true
+            echo ""
+            TEST_XML=$(ls app/app/build/test-results/testReleaseUnitTest/*.xml 2>/dev/null | head -n 1 || true)
+            if [ -n "$TEST_XML" ]; then
+              echo "Testy jednostkowe ($TEST_XML):"
+              grep -o '<testsuite [^>]*' "$TEST_XML" | head -n 1 || true
+            else
+              echo "Brak wyników testów jednostkowych."
+            fi
             echo ""
             ls -la "$APK"
             echo '```'

@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.pitto.data.ClassSnapshot
+import app.pitto.data.Entry
 import app.pitto.data.EntryType
 import app.pitto.ui.PittoUiState
 import app.pitto.ui.components.EmptyCard
@@ -71,23 +72,20 @@ private fun EntriesContent(
         EntryType.ODPYTYWANIE, EntryType.WYDARZENIE, EntryType.ZMIANA, EntryType.INNE)
         .filter { type -> type != EntryType.INNE || typesInData.contains(EntryType.INNE) }
 
-    val entries = snapshot.entries
-        .filter { entry ->
-            val date = entry.date
-            if (date == null) {
-                false
-            } else if (showPast) {
-                true
-            } else {
-                !date.isBefore(today)
-            }
-        }
-        .filter { entry -> selectedFilter == FILTER_ALL || entry.type.storageKey == selectedFilter }
-        .sortedWith(compareBy<app.pitto.data.Entry> { it.date ?: LocalDate.MAX }.thenBy { it.lessonNumber ?: 0 })
+    val matching = snapshot.entries.filter { entry ->
+        entry.date != null && (selectedFilter == FILTER_ALL || entry.type.storageKey == selectedFilter)
+    }
+    val upcoming = matching
+        .filter { entry -> entry.date?.let { !it.isBefore(today) } == true }
+        .sortedWith(compareBy<Entry> { it.date ?: LocalDate.MAX }.thenBy { it.lessonNumber ?: 0 })
+    val archived = matching
+        .filter { entry -> entry.date?.let { it.isBefore(today) } == true }
+        .sortedWith(compareByDescending<Entry> { it.date })
 
     val pastCount = snapshot.entries.count { entry ->
         entry.date?.let { it.isBefore(today) } == true
     }
+    val visibleCount = upcoming.size + if (showPast) archived.size else 0
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -105,7 +103,7 @@ private fun EntriesContent(
                 Text(
                     text = buildList {
                         add("${snapshot.entries.size} ${entriesCountLabel(snapshot.entries.size)} w danych")
-                        if (pastCount > 0) add("$pastCount archiwalnych")
+                        if (pastCount > 0) add("$pastCount ${archivedCountLabel(pastCount)}")
                     }.joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -154,28 +152,48 @@ private fun EntriesContent(
         item {
             SectionHeader(
                 text = if (selectedFilter == FILTER_ALL) {
-                    "Wszystkie wpisy"
+                    "Nadchodzące wpisy"
                 } else {
                     EntryType.fromRaw(selectedFilter).label()
                 }
             )
         }
 
-        if (entries.isEmpty()) {
+        if (visibleCount == 0) {
             item {
                 EmptyCard(
                     title = "Brak wpisów",
                     subtitle = "Nie ma wpisów spełniających wybrane kryteria."
                 )
             }
-        } else {
-            items(items = entries) { entry ->
+        }
+
+        items(items = upcoming) { entry ->
+            EntryCard(
+                entry = entry,
+                dateLabel = entry.date?.let { date -> Dates.relativeDayLabel(date, today) }
+            )
+        }
+
+        if (showPast && archived.isNotEmpty()) {
+            item { SectionHeader("Archiwalne") }
+            items(items = archived) { entry ->
                 EntryCard(
                     entry = entry,
-                    dateLabel = entry.date?.let { date -> Dates.relativeDayLabel(date, today) }
+                    dateLabel = entry.date?.let { date -> Dates.formatFull(date) }
                 )
             }
         }
+    }
+}
+
+private fun archivedCountLabel(count: Int): String {
+    val mod10 = count % 10
+    val mod100 = count % 100
+    return when {
+        count == 1 -> "archiwalny"
+        mod10 in 2..4 && mod100 !in 12..14 -> "archiwalne"
+        else -> "archiwalnych"
     }
 }
 

@@ -1,0 +1,171 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PITTO_VERSION_CODE: ${{ github.run_number }}
+
+jobs:
+  build:
+    name: Kompilacja i wydanie APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobranie repozytorium
+        uses: actions/checkout@v4
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Pamięć podręczna klucza podpisującego
+        uses: actions/cache@v4
+        with:
+          path: app/signing/pitto-release.jks
+          key: pitto-keystore-v1
+
+      - name: Przygotowanie klucza podpisującego
+        working-directory: app
+        env:
+          KEYSTORE_BASE64: ${{ secrets.PITTO_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.PITTO_KEYSTORE_PASSWORD }}
+        run: |
+          set -eu
+          mkdir -p signing
+          KS="signing/pitto-release.jks"
+          PASSWORD="${KEYSTORE_PASSWORD:-pitto-release}"
+          ALIAS="pitto"
+
+          if [ -n "${KEYSTORE_BASE64:-}" ]; then
+            echo "Keystore z sekretów repozytorium."
+            printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KS"
+          elif [ -f "$KS" ]; then
+            echo "Keystore z pamięci podręcznej."
+          else
+            echo "Brak keystore – generuję stały klucz podpisujący."
+            keytool -genkeypair \
+              -keystore "$KS" \
+              -alias "$ALIAS" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10950 \
+              -storepass "$PASSWORD" \
+              -keypass "$PASSWORD" \
+              -dname "CN=Pitto, OU=Pitto, O=Pitto, L=Katowice, C=PL"
+          fi
+
+          {
+            echo "PITTO_KEYSTORE_PATH=$PWD/$KS"
+            echo "PITTO_KEYSTORE_PASSWORD=$PASSWORD"
+            echo "PITTO_KEY_ALIAS=$ALIAS"
+            echo "PITTO_KEY_PASSWORD=$PASSWORD"
+          } >> "$GITHUB_ENV"
+
+      - name: Kompilacja
+        working-directory: app
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace assembleRelease assembleDebug 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
+
+      - name: Przygotowanie pliku APK
+        if: success()
+        run: |
+          set -eu
+          mkdir -p dist
+          cp app/app/build/outputs/apk/release/app-release.apk dist/Pitto.apk
+          ls -la dist
+
+      - name: Artefakt APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pitto-apk-${{ github.run_number }}
+          path: dist/Pitto.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Artefakt APK debug
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pitto-apk-debug-${{ github.run_number }}
+          path: app/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Wydanie "najnowsza wersja"
+        if: success() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          NOTES="Automatyczny build #${{ github.run_number }} z gałęzi \`${{ github.ref_name }}\` (${{ github.sha }})."
+          if gh release view latest >/dev/null 2>&1; then
+            gh release edit latest --notes "$NOTES" --latest
+          else
+            gh release create latest --title "Pitto – najnowsza wersja" --notes "$NOTES" --latest
+          fi
+          gh release upload latest dist/Pitto.apk --clobber
+
+      - name: Wydanie dla taga
+        if: success() && startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -eu
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/Pitto.apk --clobber
+          else
+            gh release create "$TAG" --title "Pitto $TAG" --generate-notes dist/Pitto.apk
+          fi
+
+      - name: Raport błędu do zgłoszenia CI
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -eu
+          LOG="$GITHUB_WORKSPACE/build.log"
+          if [ ! -f "$LOG" ]; then
+            echo "Brak pliku build.log – błąd wystąpił przed kompilacją." > "$LOG"
+          fi
+          {
+            echo "Build #${{ github.run_number }} (\`${{ github.ref_name }}\`) nie powiódł się."
+            echo ""
+            echo "Run: $RUN_URL"
+            echo ""
+            echo "**Błędy kompilacji**"
+            echo ""
+            echo '```'
+            grep -E "^(e: |w: |> Task .* FAILED|FAILURE:|\* What went wrong|Caused by:)" "$LOG" | head -n 200 || true
+            echo '```'
+            echo ""
+            echo "<details><summary>Ostatnie 200 linii logu</summary>"
+            echo ""
+            echo '```'
+            tail -n 200 "$LOG" || true
+            echo '```'
+            echo "</details>"
+          } > /tmp/report.md
+          jq -Rs '{body: .}' /tmp/report.md > /tmp/report.json
+          gh api -X POST "repos/${{ github.repository }}/issues/1/comments" --input /tmp/report.json

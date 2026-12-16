@@ -1,0 +1,131 @@
+{
+  "klasa": "1TE",
+  "zaktualizowano": "2026-12-16",
+  "plan": {
+    "obowiazuje_od": "2026-09-01",
+    "obowiazuje_do": "2027-01-31",
+    "tygodnie": "staly",
+    "godziny": [
+      { "nr": 1, "od": "08:00", "do": "08:45" },
+      { "nr": 2, "od": "08:55", "do": "09:40" },
+      { "nr": 3, "od": "09:50", "do": "10:35" },
+      { "nr": 4, "od": "10:45", "do": "11:30" },
+      { "nr": 5, "od": "11:40", "do": "12:25" },
+      { "nr": 6, "od": "12:35", "do": "13:20" },
+      { "nr": 7, "od": "13:30", "do": "14:15" },
+      { "nr": 8, "od": "14:25", "do": "15:10" }
+    ],
+    "lekcje": [
+      { "dzien": "pon", "nr": 1, "przedmiot": "Matematyka", "sala": "12", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "pon", "nr": 2, "przedmiot": "Język polski", "sala": "24", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "pon", "nr": 3, "przedmiot": "Język angielski", "sala": "31", "nauczyciel": null, "grupa": "gr. 1", "tydzien": null },
+      { "dzien": "pon", "nr": 3, "przedmiot": "Język angielski", "sala": "32", "nauczyciel": null, "grupa": "gr. 2", "tydzien": null },
+      { "dzien": "pon", "nr": 4, "przedmiot": "Informatyka", "sala": "205", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "pon", "nr": 5, "przedmiot": "Informatyka", "sala": "205", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "pon", "nr": 6, "przedmiot": "Historia", "sala": "18", "nauczyciel": null, "grupa": null, "tydzien": null },
+
+      { "dzien": "wt", "nr": 1, "przedmiot": "Fizyka", "sala": "9", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "wt", "nr": 2, "przedmiot": "Matematyka", "sala": "12", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "wt", "nr": 3, "przedmiot": "Systemy operacyjne", "sala": "206", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "wt", "nr": 4, "przedmiot": "Systemy operacyjne", "sala": "206", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "wt", "nr": 5, "przedmiot": "Wychowanie fizyczne", "sala": "SG", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "wt", "nr": 6, "przedmiot": "Język polski", "sala": "24", "nauczyciel": null, "grupa": null, "tydzien": null },
+
+      { "dzien": "sr", "nr": 1, "przedmiot": "Matematyka", "sala": "12", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "sr", "nr": 2, "przedmiot": "Język angielski", "sala": "31", "nauczyciel": null, "grupa": "gr. 1", "tydzien": null },
+      { "dzien": "sr", "nr": 2, "przedmiot": "Język angielski", "sala": "32", "nauczyciel": null, "grupa": "gr. 2", "tydzien": null },
+      { "dzien": "sr", "nr": 3, "przedmiot": "Urządzenia techniki komputerowej", "sala": "207", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "sr", "nr": 4, "przedmiot": "Urządzenia techniki komputerowej", "sala": "207", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "sr", "nr": 5, "przedmiot": "Chemia", "sala": "14", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "sr", "nr": 6, "przedmiot": "Biologia", "sala": "15", "nauczyciel": null, "grupa": null, "tydzien": null },
+
+      { "dzien": "czw", "nr": 1, "przedmiot": "Język polski", "sala": "24", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "czw", "nr": 2, "przedmiot": "Historia", "sala": "18", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "czw", "nr": 3, "przedmiot": "Fizyka", "sala": "9", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "czw", "nr": 4, "przedmiot": "Matematyka", "sala": "12", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "czw", "nr": 5, "przedmiot": "Wychowanie fizyczne", "sala": "SG", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "czw", "nr": 6, "przedmiot": "Podstawy przedsiębiorczości", "sala": "21", "nauczyciel": null, "grupa": null, "tydzien": null },
+
+      { "dzien": "pt", "nr": 1, "przedmiot": "Programowanie", "sala": "205", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "pt", "nr": 2, "przedmiot": "Programowanie", "sala": "205", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "pt", "nr": 3, "przedmiot": "Matematyka", "sala": "12", "nauczyciel": null, "grupa": null, "tydzien": null },
+      { "dzien": "pt", "nr": 4, "przedmiot": "Język angielski", "sala": "31", "nauczyciel": null, "grupa": "gr. 1", "tydzien": null },
+      { "dzien": "pt", "nr": 4, "przedmiot": "Język angielski", "sala": "32", "nauczyciel": null, "grupa": "gr. 2", "tydzien": null },
+      { "dzien": "pt", "nr": 5, "przedmiot": "Geografia", "sala": "16", "nauczyciel": null, "grupa": null, "tydzien": null }
+    ]
+  },
+  "wpisy": [
+    {
+      "id": "2026-12-15-matematyka-zadanie",
+      "typ": "zadanie",
+      "przedmiot": "Matematyka",
+      "opis": "Zadania 1-5 ze strony 88 (funkcja liniowa)",
+      "data": "2026-12-15",
+      "lekcja_nr": null,
+      "wazne": false
+    },
+    {
+      "id": "2026-12-17-angielski-zadanie",
+      "typ": "zadanie",
+      "przedmiot": "Język angielski",
+      "opis": "Zadanie 4 ze strony 52 + słówka z rozdziału 6",
+      "data": "2026-12-17",
+      "lekcja_nr": 2,
+      "wazne": false
+    },
+    {
+      "id": "2026-12-17-historia-odpytywanie",
+      "typ": "odpytywanie",
+      "przedmiot": "Historia",
+      "opis": "Może odpytać – dwudziestolecie międzywojenne",
+      "data": "2026-12-17",
+      "lekcja_nr": 2,
+      "wazne": true
+    },
+    {
+      "id": "2026-12-17-wf-zmiana",
+      "typ": "zmiana",
+      "przedmiot": "Wychowanie fizyczne",
+      "opis": "Zmiana miejsca: zamiast sali gimnastycznej sala 21",
+      "data": "2026-12-17",
+      "lekcja_nr": 5,
+      "wazne": false
+    },
+    {
+      "id": "2026-12-18-fizyka-kartkowka",
+      "typ": "kartkowka",
+      "przedmiot": "Fizyka",
+      "opis": "Dynamika",
+      "data": "2026-12-18",
+      "lekcja_nr": 3,
+      "wazne": false
+    },
+    {
+      "id": "2026-12-21-matematyka-sprawdzian",
+      "typ": "sprawdzian",
+      "przedmiot": "Matematyka",
+      "opis": "Funkcja liniowa – sprawdzian",
+      "data": "2026-12-21",
+      "lekcja_nr": 1,
+      "wazne": true
+    },
+    {
+      "id": "2026-12-22-fizyka-poprawa",
+      "typ": "poprawa",
+      "przedmiot": "Fizyka",
+      "opis": "Poprawa sprawdzianu z kinematyki",
+      "data": "2026-12-22",
+      "lekcja_nr": 1,
+      "wazne": false
+    },
+    {
+      "id": "2026-12-22-wydarzenie-wigilia",
+      "typ": "wydarzenie",
+      "przedmiot": "Wydarzenie klasowe",
+      "opis": "Wigilia klasowa na lekcjach 5-7, sala 12",
+      "data": "2026-12-22",
+      "lekcja_nr": null,
+      "wazne": true
+    }
+  ]
+}

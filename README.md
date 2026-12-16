@@ -68,7 +68,8 @@ Aplikacja pobiera nowe dane przy uruchomieniu i po przeciągnięciu w dół na e
 ## Budowanie APK
 
 - Ręcznie: `cd app && ./gradlew assembleRelease` (APK w `app/app/build/outputs/apk/release/`).
-- Automatycznie: każdy push do `main`, tag `v*` lub ręczne uruchomienie workflow `Build APK`.
+- Automatycznie: każdy push do `main`, tag `v*`, ręczne uruchomienie workflow `Build APK`
+  oraz cotygodniowy build z harmonogramu (utrzymuje ważność pamięci podręcznej klucza).
   - APK trafia do artefaktów workflow oraz do wydania `latest` (stały link do pobrania).
   - Tag `v1.2.3` tworzy dodatkowe wydanie z tym tagiem.
 

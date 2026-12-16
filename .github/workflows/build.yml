@@ -6,6 +6,9 @@ on:
     tags: [ 'v*' ]
   pull_request:
   workflow_dispatch:
+  schedule:
+    # Cotygodniowy build: świeży APK i odświeżenie pamięci podręcznej klucza podpisującego.
+    - cron: '0 4 * * 1'
 
 permissions:
   contents: write

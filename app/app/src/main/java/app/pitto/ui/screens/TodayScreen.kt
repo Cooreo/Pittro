@@ -4,14 +4,18 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
@@ -96,23 +100,37 @@ private fun TodayContent(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             item {
-                Column(modifier = Modifier.padding(top = 6.dp, bottom = 2.dp)) {
-                    Text(
-                        text = Dates.dayName(today.dayOfWeek),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Text(
-                        text = Dates.formatFull(today),
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    if (snapshot.className.isNotEmpty()) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 6.dp, bottom = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Klasa ${snapshot.className}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            text = Dates.dayName(today.dayOfWeek),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Text(
+                            text = Dates.formatFull(today),
+                            style = MaterialTheme.typography.headlineMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        if (snapshot.className.isNotEmpty()) {
+                            Text(
+                                text = "Klasa ${snapshot.className}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                    IconButton(onClick = onRefresh) {
+                        Icon(
+                            imageVector = Icons.Filled.Refresh,
+                            contentDescription = "Odśwież dane",
+                            tint = MaterialTheme.colorScheme.primary
                         )
                     }
                 }
@@ -203,16 +221,29 @@ private fun TodayContent(
                 }
             }
 
-            snapshot.updated?.let { updatedAt ->
-                item {
+            item {
+                Column(modifier = Modifier.padding(top = 12.dp)) {
+                    snapshot.updated?.let { updatedAt ->
+                        Text(
+                            text = "Dane klasy zaktualizowano ${Dates.formatFull(updatedAt)}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                     Text(
-                        text = "Dane klasy zaktualizowano ${Dates.formatFull(updatedAt)}",
+                        text = "Pobrano: " + (
+                            state.lastUpdateMillis?.let { Dates.formatDateTime(it) } ?: "brak udanego pobrania"
+                            ),
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 12.dp)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    if (state.lastAttemptOk == false) {
+                        Text(
+                            text = "Ostatnia próba pobrania nie powiodła się – pokazuję dane z pamięci.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
                 }
             }
         }

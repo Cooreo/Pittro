@@ -263,12 +263,38 @@ fun SettingsScreen(
                             style = MaterialTheme.typography.bodyMedium
                         )
                         Text(
-                            text = BuildConfig.DATA_BASE_URL,
+                            text = state.dataUrl.ifBlank { BuildConfig.DATA_BASE_URL },
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                InfoRow(
+                    label = "Ostatnia próba pobrania",
+                    value = state.lastAttemptMillis?.let { Dates.formatDateTime(it) } ?: "—"
+                )
+                when (state.lastAttemptOk) {
+                    true -> Text(
+                        text = "Pobrano poprawnie, pamięć offline zaktualizowana.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    false -> Text(
+                        text = state.errorMessage ?: "Pobranie nie powiodło się.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                    null -> Text(
+                        text = "Aplikacja nie próbowała jeszcze pobrać danych.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                InfoRow(
+                    label = "Data w pliku danych",
+                    value = state.snapshot?.updated?.let { Dates.formatFull(it) } ?: "—"
+                )
                 if (state.snapshot == null) {
                     Text(
                         text = "Brak pobranych danych offline.",

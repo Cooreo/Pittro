@@ -58,8 +58,10 @@ Zasady: daty `RRRR-MM-DD`, godziny `HH:MM`, pola opcjonalne mogą być `null`. A
 ## Aktualizacja danych
 
 1. Edytuj `docs/data/1te.json` (zachowaj istniejące wpisy).
-2. Sprawdź poprawność JSON-a, np. `python3 -m json.tool docs/data/1te.json > /dev/null`.
-3. Commit i push do `main` — workflow `pages.yml` opublikuje zmiany (kilkadziesiąt sekund).
+2. Sprawdź poprawność danych: `python3 tools/validate_json.py`
+   (sprawdza składnię, duplikaty lekcji w tym samym slocie, zgodność godzin, typy wpisów i daty ISO).
+3. Commit i push do `main` — workflow `pages.yml` najpierw waliduje dane, potem publikuje `docs`
+   (kilkadziesiąt sekund). Błędne dane nie trafią na stronę.
 
 Aplikacja pobiera nowe dane przy uruchomieniu i po przeciągnięciu w dół na ekranie „Dzisiaj”.
 

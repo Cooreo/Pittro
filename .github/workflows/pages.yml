@@ -28,6 +28,9 @@ jobs:
       - name: Pobranie repozytorium
         uses: actions/checkout@v4
 
+      - name: Walidacja danych
+        run: python3 tools/validate_json.py
+
       - name: Konfiguracja Pages
         uses: actions/configure-pages@v5
 
